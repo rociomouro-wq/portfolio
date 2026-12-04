@@ -1,4 +1,4 @@
-name: Publish portfolio
+name: Deploy portfolio to GitHub Pages
 
 on:
   push:
@@ -6,19 +6,22 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: portfolio-publish
+  group: github-pages
   cancel-in-progress: true
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: actions/configure-pages@v5
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -28,7 +31,7 @@ jobs:
         run: |
           mkdir -p public
           curl -L --fail --retry 3 -o public/sir-hope.jpg 'https://scontent.cdninstagram.com/v/t51.2885-19/490457057_508910975490239_1767440771063664807_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=104&ig_cache_key=GOHHOx2-mOoR2s4BAKfQylgENocYbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDU4LkMzIn0%3D&_nc_ohc=-_MuFBgqdCIQ7kNvwGgbxmr&_nc_oc=AdpSWTrrpmZ-lfVucSctVj3MxE7Rj_Hb5czudw4-oqHycMWqTD6NMUcozJJOoT-7iALQ1OB2Om8-nWDvHEj0Iy_x&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXXqysH3yvmPkt0xXuN2Va98AOtNl9h-flvKMg3zgKWng&oe=6B19076E'
-      - name: Replace only the Sir Hope logo reference
+      - name: Set the Sir Hope image path
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -41,43 +44,23 @@ jobs:
           start = content.index(marker)
           logo = content.index('    logo: ', start)
           line_end = content.index('\n', logo)
-          content = content[:logo] + "    logo: 'https://cdn.jsdelivr.net/gh/rociomouro-wq/portfolio@website/sir-hope.jpg'," + content[line_end:]
+          content = content[:logo] + "    logo: 'https://rociomouro-wq.github.io/portfolio/sir-hope.jpg'," + content[line_end:]
           path.write_text(content, encoding='utf-8')
           PY
       - run: npm install
-      - run: npm run build -- --base=https://cdn.jsdelivr.net/gh/rociomouro-wq/portfolio@website/
-      - name: Publish static files to the website branch
-        run: |
-          site_dir="${RUNNER_TEMP}/portfolio-site"
-          publish_dir="${RUNNER_TEMP}/portfolio-publish"
-          mkdir -p "$site_dir"
-          cp -a dist/. "$site_dir/"
-          curl -L --fail -o "$site_dir/Foto Rocio Mouro.jpg" 'https://cdn.jsdelivr.net/gh/rociomouro-wq/portfolio@1a58ed201dfe324374079a06ecdf4d10819a5b7d/Foto%20Rocio%20Mouro.jpg'
-          git worktree add --detach "$publish_dir" HEAD
-          cd "$publish_dir"
-          git switch --orphan portfolio-site
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp -a "$site_dir"/. .
-          git add --all
-          git commit -m "Publish immutable asset revision"
-          asset_revision="$(git rev-parse HEAD)"
-          asset_tag="portfolio-assets-${GITHUB_SHA}"
-          git tag "$asset_tag" "$asset_revision"
-          python3 - "$asset_revision" <<'PY'
-          from pathlib import Path
-          import sys
-
-          path = Path("index.html")
-          content = path.read_text(encoding="utf-8")
-          old = "portfolio@website/assets/"
-          new = f"portfolio@{sys.argv[1]}/assets/"
-          if content.count(old) != 2:
-              raise SystemExit("Expected JavaScript and stylesheet CDN URLs")
-          path.write_text(content.replace(old, new), encoding="utf-8")
-          PY
-          git add index.html
-          git commit -m "Publish portfolio page"
-          page_tag="portfolio-${GITHUB_SHA}"
-          git tag "$page_tag"
-          git push --force origin HEAD:website "refs/tags/${asset_tag}" "refs/tags/${page_tag}"
+      - run: npm run build -- --base=/portfolio/
+      - name: Include the original portrait asset
+        run: curl -L --fail -o 'dist/Foto Rocio Mouro.jpg' 'https://cdn.jsdelivr.net/gh/rociomouro-wq/portfolio@1a58ed201dfe324374079a06ecdf4d10819a5b7d/Foto%20Rocio%20Mouro.jpg'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

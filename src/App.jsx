@@ -197,7 +197,7 @@ const clients = [
   {
     name: 'Sir Hope',
     url: 'https://www.instagram.com/sirhope_/?hl=es',
-    logo: 'https://scontent.cdninstagram.com/v/t51.2885-19/490457057_508910975490239_1767440771063664807_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=104&ig_cache_key=GOHHOx2-mOoR2s4BAKfQylgENocYbkULAAAB1501500j-ccb7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDU4LkMzIn0%3D&_nc_ohc=-_MuFBgqdCIQ7kNvwGgbxmr&_nc_oc=AdpSWTrrpmZ-lfVucSctVj3MxE7Rj_Hb5czudw4-oqHycMWqTD6NMUcozJJOoT-7iALQ1OB2Om8-nWDvHEj0Iy_x&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQWTU5MhKd7fJJJnucDsV0gyVApr_IOTo-l3_52tssEp8w&oe=6B18CF2E',
+    logo: 'https://scontent.cdninstagram.com/v/t51.2885-19/490457057_508910975490239_1767440771063664807_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=104&ig_cache_key=GOHHOx2-mOoR2s4BAKfQylgENocYbkULAAAB1501500j-ccb7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDU4LkMzIn0%3D&_nc_ohc=-_MuFBgqdCIQ7kNvwGgbxmr&_nc_oc=AdpSWTrrpmZ-lfVucSctVj3mxE7Rj_Hb5czudw4-oqHycMWqTD6NMUcozJJOoT-7iALQ1OB2Om8-nWDvHEj0Iy_x&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQWTU5MhKd7fJJJnucDsV0gyVApr_IOTo-l3_52tssEp8w&oe=6B18CF2E',
     logoClass: 'clientLogoCover',
     es: 'Artista',
     en: 'Artist',
@@ -306,7 +306,7 @@ export default function App() {
         <div className="portraitWrap" onPointerMove={tilt} onPointerLeave={resetTilt}>
           <div className="portraitHalo haloOne" /><div className="portraitHalo haloTwo" />
           <div className="portraitFrame">
-            <img src={`${import.meta.env.BASE_URL}foto-rocio-mouro.svg`} alt="Rocío Mouro" />
+            <img src={`${import.meta.env.BASE_URL}Foto%20Rocio%20Mouro.jpg`} alt="Rocío Mouro" />
           </div>
           <span className="sticker stickerTop" aria-hidden="true">
             <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">

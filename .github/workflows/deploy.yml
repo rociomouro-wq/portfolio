@@ -31,7 +31,6 @@ jobs:
           git worktree add --detach "$publish_dir" HEAD
           cd "$publish_dir"
           git switch --orphan portfolio-site
-          git rm -rf -- .
           cp -a "$site_dir"/. .
           git add --all
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Publish portfolio"

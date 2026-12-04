@@ -3,75 +3,224 @@ import { useEffect, useRef, useState } from 'react'
 const copy = {
   es: {
     nav: ['Trabajo', 'Historia', 'Clientes', 'Habilidades'],
-    status: 'Open to work',
-    role: 'Productora creativa · Escritora · Project Manager',
+    navLabel: 'Navegación principal',
+    home: 'Rocío Mouro, inicio',
+    menu: 'Abrir menú',
+    selectLanguage: 'Elegir idioma',
+    documentTitle: 'Rocío Mouro, Productora Creativa',
+    video: 'video',
+    status: 'Disponible para nuevos proyectos',
+    role: 'Productora creativa, escritora y gerente de proyectos',
     intro: 'Ideas que convierten atención en comunidad.',
     work: 'Trabajo seleccionado',
+    workTitle: ['Hecho para', 'conectar.'],
     story: 'Mi historia',
     skills: 'Lo que hago',
-    clients: 'Clientes independientes',
-    clientsIntro: 'Trabajo freelance con marcas y medios que buscan una voz clara, una estrategia sólida y una comunidad real.',
+    skillsTitle: ['De la idea al', 'impacto.'],
+    clients: 'Clientes anteriores',
+    clientsIntro: 'Marcas, medios y profesionales con quienes trabajé en estrategia de contenido, copywriting y producción digital.',
     about: 'Soy una profesional creativa especializada en producción, escritura y gestión de proyectos digitales. Transformé objetivos de marca en contenidos que encontraron a su audiencia.',
+    marquee: ['PRODUCCIÓN', 'STORYTELLING', 'ESTRATEGIA', 'COMUNIDADES'],
+    timelineRoles: [
+      'Productora y guionista',
+      'Lanzamiento de las primeras cuentas digitales y estrategia comunicacional desde cero',
+      'Participación en el lanzamiento de las primeras redes sociales y creación de comunidad desde cero',
+    ],
     connect: '¿Armamos algo juntos?',
     talk: 'Hablemos',
     original: 'Ver portfolio original',
     view: 'Ver proyecto',
+    visit: 'Visitar cliente',
+    footerLine: 'PORTFOLIO 2026, BUENOS AIRES',
+    backToTop: 'Volver arriba',
   },
   en: {
     nav: ['Work', 'Story', 'Clients', 'Skills'],
+    navLabel: 'Primary navigation',
+    home: 'Rocío Mouro, home',
+    menu: 'Open menu',
+    selectLanguage: 'Choose language',
+    documentTitle: 'Rocío Mouro, Creative Producer',
+    video: 'video',
     status: 'Open to work',
-    role: 'Creative Producer · Writer · Project Manager',
+    role: 'Creative producer, writer, and project manager',
     intro: 'Ideas that turn attention into community.',
     work: 'Selected work',
+    workTitle: ['Made to', 'connect.'],
     story: 'My story',
     skills: 'What I do',
-    clients: 'Independent clients',
-    clientsIntro: 'Freelance work with brands and media looking for a clear voice, a solid strategy and a real community.',
+    skillsTitle: ['From idea to', 'impact.'],
+    clients: 'Previous clients',
+    clientsIntro: 'Brands, media outlets and professionals I worked with on content strategy, copywriting and digital production.',
     about: 'I am a creative professional specializing in production, writing and digital project management. I turned brand goals into content that found its audience.',
+    marquee: ['PRODUCTION', 'STORYTELLING', 'STRATEGY', 'COMMUNITIES'],
+    timelineRoles: [
+      'Producer and writer',
+      'Launched the first digital accounts and built the communication strategy from the ground up',
+      'Helped launch the first social accounts and build the community from the ground up',
+    ],
     connect: 'Shall we make something together?',
     talk: 'Let’s talk',
     original: 'View original portfolio',
     view: 'View project',
+    visit: 'Visit client',
+    footerLine: 'PORTFOLIO 2026, BUENOS AIRES',
+    backToTop: 'Back to top',
+  },
+  pt: {
+    nav: ['Trabalhos', 'História', 'Clientes', 'Habilidades'],
+    navLabel: 'Navegação principal',
+    home: 'Rocío Mouro, início',
+    menu: 'Abrir menu',
+    selectLanguage: 'Escolher idioma',
+    documentTitle: 'Rocío Mouro, Produtora Criativa',
+    video: 'vídeo',
+    status: 'Disponível para novos projetos',
+    role: 'Produtora criativa, escritora e gerente de projetos',
+    intro: 'Ideias que transformam atenção em comunidade.',
+    work: 'Trabalhos selecionados',
+    workTitle: ['Feito para', 'conectar.'],
+    story: 'Minha história',
+    skills: 'O que eu faço',
+    skillsTitle: ['Da ideia ao', 'impacto.'],
+    clients: 'Clientes anteriores',
+    clientsIntro: 'Marcas, veículos de comunicação e profissionais com quem trabalhei em estratégia de conteúdo, redação publicitária e produção digital.',
+    about: 'Sou uma profissional criativa especializada em produção, escrita e gestão de projetos digitais. Transformei objetivos de marca em conteúdos que encontraram seu público.',
+    marquee: ['PRODUÇÃO', 'STORYTELLING', 'ESTRATÉGIA', 'COMUNIDADES'],
+    timelineRoles: [
+      'Produtora e roteirista',
+      'Lançamento das primeiras contas digitais e criação da estratégia de comunicação do zero',
+      'Participação no lançamento das primeiras redes sociais e na criação da comunidade do zero',
+    ],
+    connect: 'Vamos criar algo juntos?',
+    talk: 'Entre em contato',
+    original: 'Ver portfólio original',
+    view: 'Ver projeto',
+    visit: 'Conhecer cliente',
+    footerLine: 'PORTFÓLIO 2026, BUENOS AIRES',
+    backToTop: 'Voltar ao topo',
   },
 }
 
+const languages = [
+  { code: 'es', label: 'ES', name: 'Español, Argentina' },
+  { code: 'en', label: 'EN', name: 'English' },
+  { code: 'pt', label: 'PT', name: 'Português, Brasil' },
+]
+
 const projects = [
   {
-    name: 'Blue Foxes',
-    tag: 'ENTERTAINMENT',
+    id: 'blue-foxes',
+    name: { es: 'Blue Foxes', en: 'Blue Foxes', pt: 'Blue Foxes' },
+    tag: { es: 'ENTRETENIMIENTO', en: 'ENTERTAINMENT', pt: 'ENTRETENIMENTO' },
     color: '#ff5a36',
     es: 'Guiones y estrategias de contenido para ecosistemas digitales de alto tráfico: YouTube, Facebook y Snapchat.',
-    en: 'Entertainment scripts and content strategies for high-traffic digital ecosystems across YouTube, Facebook and Snapchat.',
+    en: 'Entertainment scripts and content strategies for high traffic digital ecosystems across YouTube, Facebook and Snapchat.',
+    pt: 'Roteiros e estratégias de conteúdo para ecossistemas digitais de grande alcance, no YouTube, Facebook e Snapchat.',
     videos: ['rPcsGL_JGX4', 'MZhHk7Y0_2s'],
   },
   {
-    name: 'The Walt Disney Company',
+    id: 'radio-disney',
+    name: { es: 'The Walt Disney Company', en: 'The Walt Disney Company', pt: 'The Walt Disney Company' },
     subname: 'RADIO DISNEY',
-    tag: 'DIGITAL · LATAM',
+    tag: { es: 'DIGITAL, LATAM', en: 'DIGITAL, LATAM', pt: 'DIGITAL, AMÉRICA LATINA' },
     color: '#315cff',
-    es: 'Lideré la estrategia digital regional de The Walt Disney Company — Radio Disney Argentina y supervisé los canales digitales en Latinoamérica. Formé parte del equipo que lanzó las primeras cuentas digitales de Radio Disney en redes sociales y desarrollé la estrategia comunicacional y comunitaria desde cero.',
-    en: 'I led the regional digital strategy for The Walt Disney Company — Radio Disney Argentina and supervised digital channels across Latin America. I was part of the team that launched Radio Disney’s first digital social accounts and built the communication strategy and community from the ground up.',
+    es: 'Lideré la estrategia digital regional de The Walt Disney Company, Radio Disney Argentina, y supervisé los canales digitales en Latinoamérica. Formé parte del equipo que lanzó las primeras cuentas digitales de Radio Disney en redes sociales y desarrollé la estrategia comunicacional y comunitaria desde cero.',
+    en: 'I led the regional digital strategy for The Walt Disney Company, Radio Disney Argentina, and supervised digital channels across Latin America. I was part of the team that launched Radio Disney’s first digital social accounts and built the communication strategy and community from the ground up.',
+    pt: 'Liderei a estratégia digital regional da The Walt Disney Company, Radio Disney Argentina, e supervisionei canais digitais na América Latina. Fiz parte da equipe que lançou as primeiras contas digitais da Radio Disney nas redes sociais e desenvolvi do zero a estratégia de comunicação e de comunidade.',
     videos: ['mcDRUmeems0'],
   },
   {
-    name: 'Social Strategy',
-    tag: 'COMMUNITY',
+    id: 'social-strategy',
+    name: { es: 'Estrategia social', en: 'Social Strategy', pt: 'Estratégia social' },
+    tag: { es: 'COMUNIDAD', en: 'COMMUNITY', pt: 'COMUNIDADE' },
     color: '#d8ff4f',
     es: 'Estrategias basadas en datos para Facebook, Instagram y YouTube: crecimiento, engagement y consistencia de marca.',
     en: 'Data-driven strategies for Facebook, Instagram and YouTube, focused on growth, engagement and brand consistency.',
+    pt: 'Estratégias baseadas em dados para Facebook, Instagram e YouTube, com foco em crescimento, engajamento e consistência de marca.',
     videos: [],
   },
 ]
 
-const independentClients = ['Mostaza', 'Radio Nacional', 'Canal 9', 'Oxean', 'Doggy Style']
+const clients = [
+  {
+    name: 'Radio Nacional',
+    url: 'https://www.instagram.com/nacionalam870/?hl=es',
+    logo: 'https://cdn.radionacional.com.ar/reproductor/images/Logo_AM870_b.png',
+    logoClass: 'clientLogoRadio',
+    es: 'Redes sociales',
+    en: 'Social media',
+    pt: 'Redes sociais',
+  },
+  {
+    name: 'Mostaza',
+    url: 'https://www.instagram.com/mostazaok/?hl=es',
+    logo: 'https://www.mostazaweb.com.ar/wp-content/uploads/2022/04/cropped-Web-png.png',
+    es: 'Redes sociales',
+    en: 'Social media',
+    pt: 'Redes sociais',
+  },
+  {
+    name: 'El Nueve',
+    url: 'https://www.elnueve.com.ar',
+    logo: 'https://www.elnueve.com.ar/logo/logotipoC9.png',
+    logoClass: 'clientLogoElNueve',
+    es: 'Producción creativa y guion',
+    en: 'Creative production and scriptwriting',
+    pt: 'Produção criativa e roteiros',
+  },
+  {
+    name: 'Oxean Cross',
+    url: 'https://oxeancross.com',
+    logo: 'https://oxeancross.com/wp-content/uploads/2019/11/logo-oxean-redes.png',
+    es: 'Comunicación interna',
+    en: 'Internal communication',
+    pt: 'Comunicação interna',
+  },
+  {
+    name: 'Doggy Style',
+    url: 'https://www.instagram.com/doggystyleok',
+    logo: 'https://landing.doggystyle.com.ar/wp-content/uploads/2024/12/Logo-Chapitas-Doggy-Style.png',
+    es: 'Redes sociales',
+    en: 'Social media',
+    pt: 'Redes sociais',
+  },
+  {
+    name: 'Panadería Santa Julia',
+    url: 'https://www.instagram.com/santajuliapanaderia/',
+    logo: 'https://scontent.cdninstagram.com/v/t51.82787-19/851829379_18384492823231620_3982195483426545249_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=104&ig_cache_key=GIPixTKEvBpMmVBBAGHezY_xmUM3bmNDAQAB1501500j-ccb7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy40MjQuQzMifQ%3D%3D&_nc_ohc=RVpBhUWHmfcQ7kNvwFxrQW0&_nc_oc=AdrQE2fS9kYQNvCewMiVEcUiBB4ArnR1LFKcEW12ciOtmbudUctzmfqfveWUumNI8ozNFSyUWGxYBMT3dd-WgxmR&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=lNafiP6jTL2hK6XYQY-Mtw&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXjzevx-VADtyWTNbeEJugXuwL7d2bHJaKL25I-wUh7NA&oe=6B18D7B4',
+    logoClass: 'clientLogoCover',
+    es: 'Redes sociales',
+    en: 'Social media',
+    pt: 'Redes sociais',
+  },
+  {
+    name: 'Sir Hope',
+    url: 'https://www.instagram.com/sirhope_/?hl=es',
+    logo: 'https://scontent.cdninstagram.com/v/t51.2885-19/490457057_508910975490239_1767440771063664807_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=104&ig_cache_key=GOHHOx2-mOoR2s4BAKfQylgENocYbkULAAAB1501500j-ccb7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDU4LkMzIn0%3D&_nc_ohc=-_MuFBgqdCIQ7kNvwGgbxmr&_nc_oc=AdpSWTrrpmZ-lfVucSctVj3MxE7Rj_Hb5czudw4-oqHycMWqTD6NMUcozJJOoT-7iALQ1OB2Om8-nWDvHEj0Iy_x&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQWTU5MhKd7fJJJnucDsV0gyVApr_IOTo-l3_52tssEp8w&oe=6B18CF2E',
+    logoClass: 'clientLogoCover',
+    es: 'Artista',
+    en: 'Artist',
+    pt: 'Artista',
+  },
+  {
+    name: 'My Passion Us',
+    url: 'https://www.instagram.com/mypassionus/',
+    logo: 'https://scontent.cdninstagram.com/v/t51.82787-19/671866596_18107893835299197_6058647610519164521_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=109&ig_cache_key=GOTeCyh9_a6TCFVAAGmWQ9TmoxRUbmNDAQAB1501500j-ccb7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDAwLkMzIn0%3D&_nc_ohc=bqt4A9oPqgYQ7kNvwHavUwn&_nc_oc=AdouLNvcWlJ_vkEvQ2P8tzu-nwAPcLKN1LGc4I-DV9aZbFZ93NMOG4P45xMdHm01BS0mfFpSsk2rS6AIQusx9Q4F&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=dEBM8xxZp12iW_Bd14cmMA&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQVCw-0Nsee4DUTPOnF2gZwJoSmW7LNgc8JN-GTrIuyVNQ&oe=6B18C9F8',
+    logoClass: 'clientLogoCover',
+    es: 'Accesorios y fan gear',
+    en: 'Fan gear and accessories',
+    pt: 'Acessórios e produtos para fãs',
+  },
+]
 
 const skills = [
-  ['Creative production', 'Producción creativa'],
-  ['Content strategy', 'Estrategia de contenido'],
-  ['Scriptwriting', 'Guion'],
-  ['Project management', 'Gestión de proyectos'],
-  ['Social media', 'Redes sociales'],
-  ['Community growth', 'Crecimiento de comunidades'],
+  ['Creative production', 'Producción creativa', 'Produção criativa'],
+  ['Content strategy', 'Estrategia de contenido', 'Estratégia de conteúdo'],
+  ['Scriptwriting', 'Guion', 'Roteiros'],
+  ['Project management', 'Gestión de proyectos', 'Gestão de projetos'],
+  ['Social media', 'Redes sociales', 'Redes sociais'],
+  ['Community growth', 'Crecimiento de comunidades', 'Crescimento de comunidades'],
 ]
 
 function Arrow() {
@@ -86,8 +235,9 @@ export default function App() {
   const t = copy[lang]
 
   useEffect(() => {
-    document.documentElement.lang = lang === 'es' ? 'es-AR' : 'en'
-  }, [lang])
+    document.documentElement.lang = lang === 'es' ? 'es-AR' : lang === 'pt' ? 'pt-BR' : 'en'
+    document.title = t.documentTitle
+  }, [lang, t.documentTitle])
 
   useEffect(() => {
     const move = (event) => {
@@ -116,11 +266,11 @@ export default function App() {
     <main style={{ '--spot-x': `${spot.x}px`, '--spot-y': `${spot.y}px` }}>
       <div className="cursor" ref={cursorRef} aria-hidden="true" />
 
-      <nav className="nav" aria-label="Primary navigation">
-        <a className="brand" href="#top" aria-label="Rocío Mouro, inicio">
+      <nav className="nav" aria-label={t.navLabel}>
+        <a className="brand" href="#top" aria-label={t.home}>
           <span>R</span><b>M</b>
         </a>
-        <button className="menuButton" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-label="Abrir menú">
+        <button className="menuButton" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-label={t.menu}>
           <i /><i />
         </button>
         <div className={`navLinks ${menu ? 'open' : ''}`}>
@@ -129,9 +279,20 @@ export default function App() {
           <a href="#clients" onClick={() => setMenu(false)}>03 <span>{t.nav[2]}</span></a>
           <a href="#skills" onClick={() => setMenu(false)}>04 <span>{t.nav[3]}</span></a>
         </div>
-        <button className="language" onClick={() => setLang(lang === 'es' ? 'en' : 'es')} aria-label="Cambiar idioma">
-          {lang === 'es' ? 'EN' : 'ES'} <span>↗</span>
-        </button>
+        <div className="language" role="group" aria-label={t.selectLanguage}>
+          {languages.map((language) => (
+            <button
+              className="languageOption"
+              type="button"
+              key={language.code}
+              aria-label={language.name}
+              aria-pressed={lang === language.code}
+              onClick={() => setLang(language.code)}
+            >
+              {language.label}
+            </button>
+          ))}
+        </div>
       </nav>
 
       <section className="hero" id="top">
@@ -168,33 +329,38 @@ export default function App() {
       </section>
 
       <div className="marquee" aria-hidden="true">
-        <div><span>PRODUCCIÓN</span><b>✦</b><span>STORYTELLING</span><b>✦</b><span>ESTRATEGIA</span><b>✦</b><span>COMUNIDADES</span><b>✦</b><span>PRODUCCIÓN</span><b>✦</b><span>STORYTELLING</span></div>
+        <div>
+          {[...t.marquee, ...t.marquee.slice(0, 2)].flatMap((word, index) => [
+            <span key={`word-${index}`}>{word}</span>,
+            <b key={`star-${index}`}>✦</b>,
+          ])}
+        </div>
       </div>
 
       <section className="work" id="work">
         <header className="sectionTitle">
-          <p>01 — {t.work}</p>
-          <h2>Hecho para<br /><em>conectar.</em></h2>
+          <p>01. {t.work}</p>
+          <h2>{t.workTitle[0]}<br /><em>{t.workTitle[1]}</em></h2>
         </header>
 
         <div className="projectGrid">
           {projects.map((project, index) => (
             <article
               className={`projectCard card${index + 1}`}
-              key={project.name}
+              key={project.id}
               style={{ '--card': project.color }}
               onPointerMove={tilt}
               onPointerLeave={resetTilt}
             >
-              <div className="projectTop"><span>0{index + 1}</span><b>{project.tag}</b></div>
+              <div className="projectTop"><span>0{index + 1}</span><b>{project.tag[lang]}</b></div>
               <div className="projectMedia">
                 {project.videos.length ? project.videos.map((id) => (
-                  <iframe key={id} src={`https://www.youtube-nocookie.com/embed/${id}`} title={`${project.name} video`} allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+                  <iframe key={id} src={`https://www.youtube-nocookie.com/embed/${id}`} title={`${project.name[lang]} ${t.video}`} allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
                 )) : <div className="socialOrbit"><span>IG</span><span>YT</span><span>FB</span></div>}
               </div>
               <div className="projectCopy">
-                <h3>{project.name}{project.subname && <small>{project.subname}</small>}</h3>
-                <p>{lang === 'es' ? project.es : project.en}</p>
+                <h3>{project.name[lang]}{project.subname && <small>{project.subname}</small>}</h3>
+                <p>{project[lang]}</p>
                 {project.videos[0] && <a href={`https://www.youtube.com/watch?v=${project.videos[0]}`} target="_blank" rel="noreferrer">{t.view} <Arrow /></a>}
               </div>
             </article>
@@ -203,18 +369,18 @@ export default function App() {
       </section>
 
       <section className="story" id="story">
-        <div className="storyLabel"><p>02 — {t.story}</p><span>●</span></div>
+        <div className="storyLabel"><p>02. {t.story}</p><span>●</span></div>
         <div className="storyContent">
           <h2>{t.about}</h2>
           <div className="timeline">
             <article>
-              <span>01</span><h3>Blue Foxes</h3><p>{lang === 'es' ? 'Productora y guionista' : 'Producer & writer'}</p>
+              <span>01</span><h3>Blue Foxes</h3><p>{t.timelineRoles[0]}</p>
             </article>
             <article>
-              <span>02</span><h3>The Walt Disney Company — Radio Disney</h3><p>{lang === 'es' ? 'Lanzamiento de las primeras cuentas digitales y estrategia comunicacional desde cero' : 'Launch of the first digital accounts and communication strategy from the ground up'}</p>
+              <span>02</span><h3>The Walt Disney Company, Radio Disney</h3><p>{t.timelineRoles[1]}</p>
             </article>
             <article>
-              <span>03</span><h3>Radio Nacional</h3><p>{lang === 'es' ? 'Participación en el lanzamiento de las primeras redes sociales y creación de comunidad desde cero' : 'Part of the launch of the first social accounts and community-building from the ground up'}</p>
+              <span>03</span><h3>Radio Nacional</h3><p>{t.timelineRoles[2]}</p>
             </article>
           </div>
         </div>
@@ -222,30 +388,46 @@ export default function App() {
 
       <section className="clients" id="clients">
         <header className="clientsHeader">
-          <p>03 — {t.clients}</p>
+          <p>03. {t.clients}</p>
           <h2>{t.clientsIntro}</h2>
         </header>
         <div className="clientGrid">
-          {independentClients.map((client, index) => (
-            <article key={client}>
-              <span>0{index + 1}</span>
-              <h3>{client}</h3>
-              <i>✦</i>
-            </article>
+          {clients.map((client, index) => (
+            <a
+              className="clientCard"
+              href={client.url}
+              key={client.name}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${t.visit}: ${client.name}`}
+            >
+              <span className="clientIndex">0{index + 1}</span>
+              <div className={`clientLogo ${client.logoClass || ''}`}>
+                <img
+                  src={client.logo}
+                  alt={lang === 'en' ? `${client.name} logo` : `Logo de ${client.name}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>{client.name}</h3>
+              <p>{client[lang]}</p>
+              <span className="clientVisit">{t.visit}<Arrow /></span>
+            </a>
           ))}
         </div>
       </section>
 
       <section className="skills" id="skills">
         <header className="sectionTitle skillsTitle">
-          <p>04 — {t.skills}</p>
-          <h2>De la idea al<br /><em>impacto.</em></h2>
+          <p>04. {t.skills}</p>
+          <h2>{t.skillsTitle[0]}<br /><em>{t.skillsTitle[1]}</em></h2>
         </header>
         <div className="skillGrid">
-          {skills.map(([en, es], index) => (
+          {skills.map(([en, es, pt], index) => (
             <article key={en}>
               <span>0{index + 1}</span>
-              <h3>{lang === 'es' ? es : en}</h3>
+              <h3>{lang === 'es' ? es : lang === 'pt' ? pt : en}</h3>
               <i>↗</i>
             </article>
           ))}
@@ -253,12 +435,12 @@ export default function App() {
       </section>
 
       <footer>
-        <p>PORTFOLIO 2026 — BUENOS AIRES</p>
+        <p>{t.footerLine}</p>
         <h2>{t.connect}</h2>
-        <a className="contactButton" href="https://canva.link/p847ojhrewh9c76" target="_blank" rel="noreferrer">
+        <a className="contactButton" href="https://www.linkedin.com/in/rociomouro/" target="_blank" rel="noreferrer">
           {t.talk}<span>↗</span>
         </a>
-        <div className="footerBottom"><span>© Rocío Mouro</span><a href="#top">Volver arriba ↑</a></div>
+        <div className="footerBottom"><span>© Rocío Mouro</span><a href="#top">{t.backToTop} ↑</a></div>
       </footer>
     </main>
   )

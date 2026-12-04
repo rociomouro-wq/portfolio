@@ -21,4 +21,4 @@ The interface includes Spanish (Argentina) and English content switching, embedd
 ## Public portfolio
 
 The site is published with GitHub Pages at https://rociomouro-wq.github.io/portfolio/.
-Every push to `main` builds and deploys the site automatically.
+Every commit pushed to `main` triggers a build and deployment.

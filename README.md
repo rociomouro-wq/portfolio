@@ -20,5 +20,5 @@ The interface includes Spanish (Argentina) and English content switching, embedd
 
 ## Public portfolio
 
-View the portfolio at https://htmlpreview.github.io/?https://github.com/rociomouro-wq/portfolio/blob/website/index.html.
-GitHub Actions builds the site and updates the public `website` branch after each push to `main`.
+View the portfolio at https://htmlpreview.github.io/?https://github.com/rociomouro-wq/portfolio/blob/portfolio-b4c9b9b29becaba348f8b3ca4ec65ae265415b09/index.html.
+GitHub Actions publishes a versioned public build after each push to `main`.

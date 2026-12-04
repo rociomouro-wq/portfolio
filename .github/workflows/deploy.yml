@@ -37,6 +37,8 @@ jobs:
           git add --all
           git commit -m "Publish immutable asset revision"
           asset_revision="$(git rev-parse HEAD)"
+          asset_tag="portfolio-assets-${GITHUB_SHA}"
+          git tag "$asset_tag" "$asset_revision"
           python3 - "$asset_revision" <<'PY'
           from pathlib import Path
           import sys
@@ -51,4 +53,6 @@ jobs:
           PY
           git add index.html
           git commit -m "Publish portfolio page"
-          git push --force origin HEAD:website
+          page_tag="portfolio-${GITHUB_SHA}"
+          git tag "$page_tag"
+          git push --force origin HEAD:website "refs/tags/${asset_tag}" "refs/tags/${page_tag}"

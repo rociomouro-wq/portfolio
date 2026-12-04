@@ -20,5 +20,5 @@ The interface includes Spanish (Argentina) and English content switching, embedd
 
 ## Public portfolio
 
-The site is published with GitHub Pages at https://rociomouro-wq.github.io/portfolio/.
-The deployment workflow builds the site and publishes it after each push to `main`.
+View the portfolio at https://htmlpreview.github.io/?https://github.com/rociomouro-wq/portfolio/blob/website/index.html.
+GitHub Actions builds the site and updates the public `website` branch after each push to `main`.

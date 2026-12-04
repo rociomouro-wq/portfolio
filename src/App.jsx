@@ -147,8 +147,21 @@ export default function App() {
           <div className="portraitFrame">
             <img src={`${import.meta.env.BASE_URL}foto-rocio-mouro.svg`} alt="Rocío Mouro" />
           </div>
-          <span className="sticker stickerTop">HELLO!</span>
-          <span className="sticker stickerSide">CREATIVE<br />SOUL ✦</span>
+          <span className="sticker stickerTop" aria-hidden="true">
+            <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M8 18h32v22H8z" />
+              <path d="m8 18 3-10h31l-3 10" />
+              <path d="m17 8 6 10m5-10 6 10m4-10 3 6" />
+              <path d="M15 27h18" />
+            </svg>
+          </span>
+          <span className="sticker stickerSide" aria-hidden="true">
+            <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M8 10h25a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H21l-9 7v-7H8a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5Z" />
+              <path d="M14 19h17m-17 6h12" />
+              <path d="M38 17h2a5 5 0 0 1 5 5v13l-7-5" />
+            </svg>
+          </span>
         </div>
 
         <a className="downButton" href="#work" aria-label={t.work}>↓</a>

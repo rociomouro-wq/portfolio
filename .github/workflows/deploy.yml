@@ -21,6 +21,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Restore the portrait asset reference
+        run: sed -i 's/foto-rocio-mouro\.jpg/foto-rocio-mouro.svg/g' src/App.jsx
       - run: npm run build -- --base=https://cdn.jsdelivr.net/gh/rociomouro-wq/portfolio@website/
       - name: Publish static files to the website branch
         run: |

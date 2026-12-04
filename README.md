@@ -23,4 +23,4 @@ The interface supports Spanish (Argentina), English, and Portuguese (Brazil), wi
 View the latest portfolio at https://raw.githack.com/rociomouro-wq/portfolio/website/index.html.
 GitHub Actions publishes the latest public build to the `website` branch after each push to `main`.
 
-<!-- portfolio publication 2026-12-04 -->
+<!-- restored portrait publication 2026-12-04 -->

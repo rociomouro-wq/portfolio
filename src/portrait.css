@@ -1,0 +1,13 @@
+.portraitWrap {
+  pointer-events: none;
+  transition: none;
+}
+
+.portraitFrame {
+  transform: none;
+}
+
+.portraitFrame img {
+  display: block;
+  filter: none;
+}

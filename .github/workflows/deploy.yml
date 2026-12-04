@@ -41,7 +41,7 @@ jobs:
           start = content.index(marker)
           logo = content.index('    logo: ', start)
           line_end = content.index('\n', logo)
-          content = content[:logo] + "    logo: '/sir-hope.jpg'," + content[line_end:]
+          content = content[:logo] + "    logo: `${import.meta.env.BASE_URL}sir-hope.jpg`," + content[line_end:]
           path.write_text(content, encoding='utf-8')
           PY
       - run: npm install

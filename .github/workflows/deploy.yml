@@ -20,9 +20,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Restore the exact 1a58ed portfolio base
+        run: git checkout 1a58ed201dfe324374079a06ecdf4d10819a5b7d -- .
+      - name: Download the Sir Hope profile image
+        run: |
+          mkdir -p public
+          curl -L --fail --retry 3 -o public/sir-hope.jpg 'https://scontent.cdninstagram.com/v/t51.2885-19/490457057_508910975490239_1767440771063664807_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=104&ig_cache_key=GOHHOx2-mOoR2s4BAKfQylgENocYbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDU4LkMzIn0%3D&_nc_ohc=-_MuFBgqdCIQ7kNvwGgbxmr&_nc_oc=AdpSWTrrpmZ-lfVucSctVj3MxE7Rj_Hb5czudw4-oqHycMWqTD6NMUcozJJOoT-7iALQ1OB2Om8-nWDvHEj0Iy_x&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXXqysH3yvmPkt0xXuN2Va98AOtNl9h-flvKMg3zgKWng&oe=6B19076E'
+      - name: Replace only the Sir Hope logo reference
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path('src/App.jsx')
+          content = path.read_text(encoding='utf-8')
+          marker = "name: 'Sir Hope'"
+          start = content.index(marker)
+          logo = content.index('    logo: ', start)
+          line_end = content.index('\n', logo)
+          content = content[:logo] + "    logo: '/sir-hope.jpg'," + content[line_end:] 
+          path.write_text(content, encoding='utf-8')
+          PY
       - run: npm install
-      - name: Restore the portrait asset reference
-        run: sed -i 's|foto-rocio-mouro.jpg|foto-rocio-mouro.svg|' src/App.jsx
       - run: npm run build -- --base=https://cdn.jsdelivr.net/gh/rociomouro-wq/portfolio@website/
       - name: Publish static files to the website branch
         run: |

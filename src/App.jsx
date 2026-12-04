@@ -197,7 +197,7 @@ const clients = [
   {
     name: 'Sir Hope',
     url: 'https://www.instagram.com/sirhope_/?hl=es',
-    logo: 'https://scontent.cdninstagram.com/v/t51.2885-19/490457057_508910975490239_1767440771063664807_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=104&ig_cache_key=GOHHOx2-mOoR2s4BAKfQylgENocYbkULAAAB1501500j-ccb7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDU4LkMzIn0%3D&_nc_ohc=-_MuFBgqdCIQ7kNvwGgbxmr&_nc_oc=AdpSWTrrpmZ-lfVucSctVj3mxE7Rj_Hb5czudw4-oqHycMWqTD6NMUcozJJOoT-7iALQ1OB2Om8-nWDvHEj0Iy_x&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQWTU5MhKd7fJJJnucDsV0gyVApr_IOTo-l3_52tssEp8w&oe=6B18CF2E',
+    logo: 'data:image/jpeg;base64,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',
     logoClass: 'clientLogoCover',
     es: 'Artista',
     en: 'Artist',
@@ -206,7 +206,7 @@ const clients = [
   {
     name: 'My Passion Us',
     url: 'https://www.instagram.com/mypassionus/',
-    logo: 'https://scontent.cdninstagram.com/v/t51.82787-19/671866596_18107893835299197_6058647610519164521_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=109&ig_cache_key=GOTeCyh9_a6TCFVAAGmWQ9TmoxRUbmNDAQAB1501500j-ccb7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDAwLkMzIn0%3D&_nc_ohc=bqt4A9oPqgYQ7kNvwHavUwn&_nc_oc=AdouLNvcWlJ_vkEvQ2P8tzu-nwAPcLKN1LGc4I-DV9aZbFZ93NMOG4P45xMdHm01BS0mfFpSsk2rS6AIQusx9Q4F&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=dEBM8xxZp12iW_Bd14cmMA&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQVCw-0Nsee4DUTPOnF2gZwJoSmW7LNgc8JN-GTrIuyVNQ&oe=6B18C9F8',
+    logo: 'https://scontent.cdninstagram.com/v/t51.82787-19/671866596_18107893835299197_6058647610519164521_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=109&ig_cache_key=GOTeCyh9_a6TCFVAAGmWQ9TmoxRUbmNDAQAB1501500j-ccb7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDAwLkMzIn0%3D&_nc_ohc=bqt4A9oPqgYQ7kNvwHavUwn&_nc_oc=AdouLNvcWlJ_vkEvQ2P8tzu-nwAPcLKN1LGc4I-DV9aZbFZ93NM07aZbFZ93NMNhS_5lY_p2Hk7WqXV_Zg&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=dEBM8xxZp12iW_Bd14cmMA&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQVCw-0Nsee4DUTPOnF2gZwJoSmW7LNgc8JN-GTrIuyVNQ&oe=6B18C9F8',
     logoClass: 'clientLogoCover',
     es: 'Accesorios y fan gear',
     en: 'Fan gear and accessories',
@@ -303,10 +303,10 @@ export default function App() {
           <p className="intro">{t.intro}</p>
         </div>
 
-        <div className="portraitWrap" onPointerMove={tilt} onPointerLeave={resetTilt}>
+        <div className="portraitWrap">
           <div className="portraitHalo haloOne" /><div className="portraitHalo haloTwo" />
           <div className="portraitFrame">
-            <img src={`${import.meta.env.BASE_URL}Foto%20Rocio%20Mouro.jpg`} alt="Rocío Mouro" />
+            <img src={`${import.meta.env.BASE_URL}foto-rocio-mouro.jpg`} alt="Rocío Mouro" />
           </div>
           <span className="sticker stickerTop" aria-hidden="true">
             <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
